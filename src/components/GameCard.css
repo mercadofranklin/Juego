@@ -1,0 +1,168 @@
+.game-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.3);
+}
+
+.card-image-container {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.card-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.game-card:hover .card-image-container img {
+  transform: scale(1.1);
+}
+
+.card-rating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffd700;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  border: 1px solid #00ffff;
+  z-index: 1;
+}
+
+.game-info {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-info h3 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.game-category {
+  color: #00ffff;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.game-price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.game-price span {
+  font-size: 0.9rem;
+  color: #888;
+  font-weight: normal;
+}
+
+.game-description {
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.btn-buy, .btn-details {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.btn-buy {
+  background: #00ffff;
+  color: #0a0a0a;
+}
+
+.btn-buy:hover {
+  background: transparent;
+  color: #00ffff;
+  border: 1px solid #00ffff;
+}
+
+.btn-details {
+  background: transparent;
+  color: #00ffff;
+  border: 1px solid #00ffff;
+}
+
+.btn-details:hover {
+  background: #00ffff;
+  color: #0a0a0a;
+}
+
+@media (max-width: 768px) {
+  .card-image-container {
+    height: 180px;
+  }
+  
+  .game-info {
+    padding: 15px;
+  }
+  
+  .game-info h3 {
+    font-size: 1.2rem;
+  }
+  
+  .game-price {
+    font-size: 1.3rem;
+  }
+  
+  .game-description {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-buttons {
+    flex-direction: column;
+  }
+  
+  .btn-buy, .btn-details {
+    width: 100%;
+    padding: 10px;
+  }
+  
+  .card-image-container {
+    height: 160px;
+  }
+}
